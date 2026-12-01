@@ -329,7 +329,61 @@
         .c-ty { color: #d6b98c; }  /* types: warm sand */
         .c-cm { color: #6b7280; }  /* comments: muted gray */
 
-        footer { padding: 6rem 0 2rem; text-align: left; color: var(--text-dim); opacity: .6; font-size: 0.8rem; }
+        footer { padding: 6rem 0 2rem; text-align: left; color: var(--text-dim); font-size: 0.8rem; }
+        footer .copy { opacity: .6; margin: 0; }
+        .contact-line { margin: 0 0 1rem; font-size: 0.95rem; }
+        .contact-line a { color: var(--accent-text); text-decoration: none; font-weight: 600; }
+        .contact-line a:hover { text-decoration: underline; }
+        .contact-line span { margin: 0 8px; opacity: .5; }
+
+        /* ---------- Motion & navigation ---------- */
+        .section-title, .case, footer { scroll-margin-top: 70px; }
+
+        .nav {
+            position: sticky; top: 0; z-index: 50;
+            display: flex; gap: 4px;
+            padding: 10px 12px;
+            overflow-x: auto; white-space: nowrap;
+            background: rgba(10,10,10,.88);
+            -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+            scrollbar-width: none;
+        }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav a:first-child { margin-left: auto; }
+        .nav a:last-child { margin-right: auto; }
+        .nav a {
+            color: var(--text-dim); text-decoration: none;
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+            padding: 6px 14px; border-radius: var(--r-pill);
+            transition: color .25s, background .25s;
+        }
+        .nav a:hover { color: #fff; }
+        .nav a.active { color: #fff; background: rgba(139,0,0,.5); }
+
+        /* Hero entrance */
+        @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .intro { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n, 0) * 120ms + 150ms); }
+
+        /* Equalizer under the name */
+        .eq { display: flex; justify-content: center; align-items: flex-end; gap: 4px; height: 34px; margin: 1.4rem auto 0; }
+        .eq span {
+            width: 3px; height: 100%; border-radius: 2px;
+            background: var(--accent-text); opacity: .85;
+            transform-origin: bottom; transform: scaleY(var(--h, .5));
+            animation: eq 1.1s ease-in-out infinite alternate;
+        }
+        @keyframes eq { from { transform: scaleY(.12); } to { transform: scaleY(var(--h, .5)); } }
+
+        /* Scroll reveal (classes are added by the script, so nothing hides without JS) */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .intro, .eq span { animation: none; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
 
         @media (max-width: 850px) {
             .featured-card { grid-template-columns: 1fr; padding: 70px 28px 32px; }
@@ -339,14 +393,24 @@
 </head>
 <body>
 
+    <nav class="nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#work">Work</a>
+        <a href="#prototypes">Prototypes</a>
+        <a href="#breakdowns">Breakdowns</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
     <div class="hero-banner"></div>
 
     <div id="wrapper">
         <header>
-            <h1>MATIAS FISCHER</h1>
-            <div class="role">Technical Sound Designer</div>
-            <div class="status"><span class="status-dot" aria-hidden="true"></span>Open to Work · Remote</div>
-            <p class="summary">
+            <h1 class="intro" style="--n:0">MATIAS FISCHER</h1>
+            <div class="eq intro" style="--n:1" aria-hidden="true"></div>
+            <div class="role intro" style="--n:2">Technical Sound Designer</div>
+            <div class="status intro" style="--n:3"><span class="status-dot" aria-hidden="true"></span>Open to Work · Remote</div>
+            <p class="summary intro" style="--n:4">
                 Bachelor's Degree in Video Game Development specializing in adaptive audio architecture, middleware integration (FMOD/Wwise), and performance optimization for interactive media.
             </p>
         </header>
@@ -364,7 +428,7 @@
         </div>
 
  <div class="wave" aria-hidden="true"></div>
-        <div class="section-title">About Me</div>
+        <div class="section-title" id="about">About Me</div>
         <p class="about">
             I'm a technical sound designer based in Buenos Aires. I focus on building adaptive audio systems in FMOD and Wwise, designing sound effects, and writing the C# code required to connect them smoothly to gameplay.
         </p>
@@ -373,7 +437,7 @@
         </p>
 
         <div class="wave" aria-hidden="true"></div>
-        <div class="section-title">Technical Stack</div>
+        <div class="section-title" id="stack">Technical Stack</div>
         <div class="skills-grid">
             <div class="skill-card">
                 <i class="fas fa-sliders skill-icon"></i>
@@ -398,7 +462,7 @@
         </div>
 
         <div class="wave" aria-hidden="true"></div>
-        <div class="section-title">Featured Work</div>
+        <div class="section-title" id="work">Featured Work</div>
 
         <div class="featured-card">
             <span class="badge">Vertical Slice</span>
@@ -456,7 +520,7 @@
         </div>
 
         <div class="wave" aria-hidden="true"></div>
-        <div class="section-title">FMOD Prototypes</div>
+        <div class="section-title" id="prototypes">FMOD Prototypes</div>
 
         <div class="project-grid single">
             <div class="small-card">
@@ -484,7 +548,7 @@
         </div>
 
         <div class="wave" aria-hidden="true"></div>
-        <div class="section-title">Technical Breakdowns</div>
+        <div class="section-title" id="breakdowns">Technical Breakdowns</div>
 
         <article class="small-card case">
             <p class="case-meta">Dancing Forward · FMOD Studio + Unity</p>
@@ -684,9 +748,71 @@
             </details>
         </article>
 
-        <footer>
-            &copy; 2026 Matias Fischer • Buenos Aires, Argentina
+        <footer id="contact">
+            <p class="contact-line">
+                <a href="mailto:fischermatias16@gmail.com">fischermatias16@gmail.com</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.linkedin.com/in/matias-fischer-87416620a" target="_blank" rel="noopener">LinkedIn</a>
+            </p>
+            <p class="copy">&copy; 2026 Matias Fischer • Buenos Aires, Argentina</p>
         </footer>
     </div>
+
+    <script>
+    (function () {
+        // Equalizer bars
+        var eq = document.querySelector('.eq');
+        if (eq) {
+            for (var i = 0; i < 28; i++) {
+                var b = document.createElement('span');
+                b.style.setProperty('--h', (0.25 + Math.random() * 0.75).toFixed(2));
+                b.style.animationDuration = (0.7 + Math.random() * 0.9).toFixed(2) + 's';
+                b.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + 's';
+                eq.appendChild(b);
+            }
+        }
+
+        // Scroll reveal
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && 'IntersectionObserver' in window) {
+            var targets = document.querySelectorAll('.section-title, .about, .skill-card, .featured-card, .small-card, .video-container');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    var el = e.target;
+                    el.classList.add('visible');
+                    io.unobserve(el);
+                    // Drop the helper classes afterwards so hover effects work normally
+                    setTimeout(function () {
+                        el.classList.remove('reveal', 'visible');
+                        el.style.transitionDelay = '';
+                    }, 1200);
+                });
+            }, { threshold: 0.12 });
+            targets.forEach(function (el) {
+                var group = el.parentElement;
+                var siblings = group ? group.querySelectorAll(':scope > .skill-card') : [];
+                var idx = Array.prototype.indexOf.call(siblings, el);
+                if (idx > 0) el.style.transitionDelay = (idx * 80) + 'ms';
+                el.classList.add('reveal');
+                io.observe(el);
+            });
+        }
+
+        // Active section in the nav
+        var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+        var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+        var ticking = false;
+        function update() {
+            var mark = window.innerHeight * 0.35, current = -1;
+            sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= mark) current = i; });
+            if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections.length - 1;
+            links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+            ticking = false;
+        }
+        window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        update();
+    })();
+    </script>
 </body>
 </html>
