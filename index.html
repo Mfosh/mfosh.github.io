@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matias Fischer | Technical Sound Designer</title>
+    <meta name="description" content="Technical sound designer from Buenos Aires. Adaptive music and ambience in FMOD and Wwise, integrated in Unity with C#. Open to remote work.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A7%3C/text%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Matias Fischer | Technical Sound Designer">
+    <meta property="og:description" content="Technical sound designer from Buenos Aires. Adaptive music and ambience in FMOD and Wwise, integrated in Unity with C#. Open to remote work.">
+    <meta property="og:url" content="https://mfosh.github.io/">
+    <meta property="og:image" content="https://mfosh.github.io/banner.png">
+    <meta name="twitter:card" content="summary_large_image">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Syncopate:wght@700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -290,6 +299,16 @@
         .shot-grid a { display: block; }
         code.inline { background: #000; padding: 1px 6px; border-radius: 4px; color: var(--accent-text); font-size: 0.8rem; white-space: normal; }
 
+        /* Click-to-load YouTube videos */
+        .yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer;
+              background-color: #000; background-size: cover; background-position: center; }
+        .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px;
+              border-radius: 50%; background: rgba(139,0,0,.92); transition: filter .25s, transform .25s; }
+        .yt::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-35%, -50%);
+              border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; }
+        .yt:hover::after { filter: brightness(1.25); transform: scale(1.06); }
+        .yt:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -4px; }
+
         /* ---------- Technical breakdowns ---------- */
         .case { margin-bottom: 20px; text-align: left; }
         .case-meta { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-text); font-weight: 700; margin: 0 0 6px; }
@@ -409,14 +428,14 @@
             <h1 class="intro" style="--n:0">MATIAS FISCHER</h1>
             <div class="eq intro" style="--n:1" aria-hidden="true"></div>
             <div class="role intro" style="--n:2">Technical Sound Designer</div>
-            <div class="status intro" style="--n:3"><span class="status-dot" aria-hidden="true"></span>Open to Work · Remote</div>
+            <div class="status intro" style="--n:3"><span class="status-dot" aria-hidden="true"></span>Open to Work · Remote · Buenos Aires (GMT-3)</div>
             <p class="summary intro" style="--n:4">
-                Bachelor's Degree in Video Game Development specializing in adaptive audio architecture, middleware integration (FMOD/Wwise), and performance optimization for interactive media.
+                Bachelor's Degree in Video Game Development specializing in adaptive audio architecture, middleware integration (FMOD/Wwise), and lean audio code for interactive media.
             </p>
         </header>
 
         <div class="video-container">
-            <iframe src="https://www.youtube.com/embed/uM6j1Nawb8A" title="Matias Fischer demo reel" loading="lazy" allowfullscreen></iframe>
+            <button type="button" class="yt" data-id="Bqu4j51KGEY" data-title="Matias Fischer technical sound design reel" style="background-image:url('https://i.ytimg.com/vi/Bqu4j51KGEY/hqdefault.jpg')" aria-label="Play video: Matias Fischer technical sound design reel"></button>
         </div>
 
         <div class="button-group">
@@ -428,7 +447,7 @@
         </div>
 
  <div class="wave" aria-hidden="true"></div>
-        <div class="section-title" id="about">About Me</div>
+        <h2 class="section-title" id="about">About Me</h2>
         <p class="about">
             I'm a technical sound designer based in Buenos Aires. I focus on building adaptive audio systems in FMOD and Wwise, designing sound effects, and writing the C# code required to connect them smoothly to gameplay.
         </p>
@@ -437,7 +456,7 @@
         </p>
 
         <div class="wave" aria-hidden="true"></div>
-        <div class="section-title" id="stack">Technical Stack</div>
+        <h2 class="section-title" id="stack">Technical Stack</h2>
         <div class="skills-grid">
             <div class="skill-card">
                 <i class="fas fa-sliders skill-icon"></i>
@@ -462,7 +481,7 @@
         </div>
 
         <div class="wave" aria-hidden="true"></div>
-        <div class="section-title" id="work">Featured Work</div>
+        <h2 class="section-title" id="work">Featured Work</h2>
 
         <div class="featured-card">
             <span class="badge">Vertical Slice</span>
@@ -474,14 +493,14 @@
                     <li><b>Tempo Scaling Without Pitch Shift:</b> Multiple tempo versions of each track joined by Magnet Regions with Relative Offsets and <code class="inline">ComboStreak</code> conditions, so the beat grid stays intact and transitions never cut.</li>
                     <li><b>Timer Sync Across Tempos:</b> Each tempo section's end timestamp is stored as an FMOD User Property and parsed in C# (<code class="inline">LoadMarkers</code> / <code class="inline">ParseTimeToMs</code>) to keep the level timer correct.</li>
                     <li><b>Beat-Driven Logic:</b> <code class="inline">TIMELINE_BEAT</code> and <code class="inline">TIMELINE_MARKER</code> callbacks drive VFX, UI and the countdown instead of <code class="inline">Update()</code>.</li>
-                    <li><b>Mix Architecture:</b> Cutscenes / Music / SFX buses, with SFX split into In-Game and UI, and a reverb return applied only to in-game sounds.</li>
+                    <li><b>Mix Architecture:</b> Cutscenes / Music / SFX buses, with SFX split into In-Game and UI, and a reverb return available for in-game sounds.</li>
                 </ul>
                 <a href="https://fivekeysstudio.itch.io/dancing-forward" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Play on Itch.io</a>
             </div>
 
             <div class="visual">
                 <div class="card-video">
-                    <iframe src="https://www.youtube.com/embed/gW2vHNRxskw" title="Dancing Forward gameplay" loading="lazy" allowfullscreen></iframe>
+                    <button type="button" class="yt" data-id="gW2vHNRxskw" data-title="Dancing Forward gameplay" style="background-image:url('https://i.ytimg.com/vi/gW2vHNRxskw/hqdefault.jpg')" aria-label="Play video: Dancing Forward gameplay"></button>
                 </div>
                 <img src="dancing-forward-fmod-timeline.png" alt="FMOD timeline with tempo markers and Magnet Regions for Dancing Forward" class="gameplay-img" loading="lazy">
             </div>
@@ -492,23 +511,29 @@
                 <h4>Interactive Audio (Wwise)</h4>
                 <p class="meta">Wwise + Unity · Music stems are not my own; shown for the implementation</p>
 
-                <a href="wwise-enemy-waves-rtpc.png" target="_blank" rel="noopener">
-                    <img src="wwise-enemy-waves-rtpc.png" alt="Wwise RTPC curves: Drums enter at Enemy_Waves 1 and Hi-Hat at 2" class="shot" loading="lazy">
-                </a>
+                <div class="card-video">
+                    <button type="button" class="yt" data-id="3Q9JdAeHpIg" data-title="Wwise and Unity integration demo" style="background-image:url('https://i.ytimg.com/vi/3Q9JdAeHpIg/hqdefault.jpg')" aria-label="Play video: Wwise and Unity integration demo"></button>
+                </div>
 
                 <ul>
                     <li><b>Dynamic Layering:</b> Music stems enter as the enemy count rises: Unity sends the count (0 to 3) to the <code class="inline">Enemy_Waves</code> RTPC, which drives each stem's Voice Volume.</li>
+                    <li><b>Zone-Based Music:</b> A Music Switch Container with a separate music playlist container for each zone.</li>
                     <li><b>Weather Systems:</b> Complex RTPC curves controlling low-pass filters and ambient density.</li>
                     <li><b>Spatial Logic:</b> Implementation of Reverb Zones and state-driven acoustic transitions.</li>
                     <li><b>Unity Integration:</b> A single weather value drives both the Wwise RTPC and the rain particles, and a day-cycle controller maps normalized time to a time-of-day RTPC.</li>
                 </ul>
+
+                <a href="wwise-enemy-waves-rtpc.png" target="_blank" rel="noopener">
+                    <img src="wwise-enemy-waves-rtpc.png" alt="Wwise RTPC curves: Drums enter at Enemy_Waves 1 and Hi-Hat at 2" class="shot" loading="lazy">
+                </a>
+                <p class="meta">Enemy_Waves RTPC: Drums enter at 1, Hi-Hat at 2</p>
             </div>
             <div class="small-card">
                 <h4>Clockwork Siege</h4>
                 <p class="tag">Mobile Tower Defense</p>
                 <p class="meta">Unity (C#) · Custom Audio System Architecture</p>
                 <div class="card-video">
-                    <iframe src="https://www.youtube.com/embed/24Tons0_ryQ" title="Clockwork Siege gameplay" loading="lazy" allowfullscreen></iframe>
+                    <button type="button" class="yt" data-id="24Tons0_ryQ" data-title="Clockwork Siege gameplay" style="background-image:url('https://i.ytimg.com/vi/24Tons0_ryQ/hqdefault.jpg')" aria-label="Play video: Clockwork Siege gameplay"></button>
                 </div>
                 <ul>
                     <li><b>Custom Audio Manager:</b> C# singleton that plays sounds by name from an Inspector-configured library (clip, volume, pitch, loop), with a dictionary lookup and a dedicated looping music source.</li>
@@ -520,16 +545,37 @@
         </div>
 
         <div class="wave" aria-hidden="true"></div>
-        <div class="section-title" id="prototypes">FMOD Prototypes</div>
+        <h2 class="section-title" id="prototypes">Prototypes &amp; Coursework</h2>
 
         <div class="project-grid single">
             <div class="small-card">
-                <h4>ForestAmbience - Dynamic Weather &amp; Day/Night</h4>
-                <p class="tag">Adaptive Middleware Architecture</p>
-                <p class="meta">FMOD Studio prototype · Not engine-integrated · Sound design + system design</p>
+                <h4>Gameplay Sound Design &amp; FMOD Event Design</h4>
+                <p class="tag">Sound Design + FMOD Event Design</p>
+                <p class="meta">University coursework · Silent gameplay clip provided · Simulated FMOD implementation, not integrated into the game</p>
 
                 <div class="card-video">
-                    <iframe src="https://www.youtube.com/embed/3C-Gr6LK2Nw" title="ForestAmbience FMOD demo" loading="lazy" allowfullscreen></iframe>
+                    <button type="button" class="yt" data-id="3C5rQoj9tvA" data-title="Gameplay sound design, simulated FMOD implementation" style="background-image:url('https://i.ytimg.com/vi/3C5rQoj9tvA/hqdefault.jpg')" aria-label="Play video: Gameplay sound design, simulated FMOD implementation"></button>
+                </div>
+
+                <ul>
+                    <li><b>Event Design:</b> FMOD events organized by character and action: player, enemy, interface and victory.</li>
+                    <li><b>Layered Variation:</b> Events such as <code class="inline">PlayerHurt</code> combine several tracks, with Multi Instruments that randomize variations to avoid repetition.</li>
+                    <li><b>Bank Structure:</b> Ambience, Player, Forest_Enemies and UI banks, planned so each group of events can be loaded separately.</li>
+                </ul>
+
+                <a href="fmod-coursework-structure.png" target="_blank" rel="noopener">
+                    <img src="fmod-coursework-structure.png" alt="FMOD Studio event list and bank structure for the coursework project" class="shot shot-single" loading="lazy">
+                </a>
+                <p class="meta">Event and bank structure</p>
+            </div>
+
+            <div class="small-card">
+                <h4>ForestAmbience - Dynamic Weather &amp; Day/Night</h4>
+                <p class="tag">Adaptive Middleware Architecture</p>
+                <p class="meta">University coursework · FMOD Studio prototype · Not engine-integrated · System design</p>
+
+                <div class="card-video">
+                    <button type="button" class="yt" data-id="3C-Gr6LK2Nw" data-title="ForestAmbience FMOD demo" style="background-image:url('https://i.ytimg.com/vi/3C-Gr6LK2Nw/hqdefault.jpg')" aria-label="Play video: ForestAmbience FMOD demo"></button>
                 </div>
 
                 <ul>
@@ -548,7 +594,7 @@
         </div>
 
         <div class="wave" aria-hidden="true"></div>
-        <div class="section-title" id="breakdowns">Technical Breakdowns</div>
+        <h2 class="section-title" id="breakdowns">Technical Breakdowns</h2>
 
         <article class="small-card case">
             <p class="case-meta">Dancing Forward · FMOD Studio + Unity</p>
@@ -813,6 +859,19 @@
         window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
         update();
     })();
+    </script>
+
+    <script>
+    document.querySelectorAll('.yt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var f = document.createElement('iframe');
+            f.src = 'https://www.youtube.com/embed/' + btn.dataset.id + '?autoplay=1&rel=0';
+            f.title = btn.dataset.title;
+            f.allow = 'autoplay; encrypted-media; picture-in-picture';
+            f.allowFullscreen = true;
+            btn.replaceWith(f);
+        });
+    });
     </script>
 </body>
 </html>
