@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matias Fischer | Unity Developer (C#)</title>
+    <meta name="description" content="Unity developer (C#) from Buenos Aires. Gameplay programming, AI, audio systems and performance-minded code. Open to remote work.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Matias Fischer | Unity Developer (C#)">
+    <meta property="og:description" content="Unity developer (C#) from Buenos Aires. Gameplay programming, AI, audio systems and performance-minded code. Open to remote work.">
+    <meta property="og:url" content="https://mfosh.github.io/unity.html">
+    <meta property="og:image" content="https://mfosh.github.io/banner.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Syncopate:wght@700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-deep: #0a0a0a;
+            --card-dark: #141414;
+            --accent-red: #0e6b6b;      /* deep teal: borders, buttons */
+            --accent-text: #3fd1c4;     /* bright teal: text on dark (AA contrast) */
+            --pure-white: #ffffff;
+            --text-main: #e5e7eb;
+            --text-dim: #a3a9b3;
+            --line: rgba(255,255,255,.08);
+
+            /* Radius system */
+            --r-card: 12px;
+            --r-small: 8px;
+            --r-pill: 999px;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .hero-banner {
+            width: 100%;
+            aspect-ratio: 16 / 4;
+            min-height: 150px;
+            background: #000 url('banner.png') center / cover no-repeat;
+            border-bottom: 3px solid var(--accent-red);
+        }
+
+        #wrapper {
+            width: 90%;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 60px 0;
+            text-align: left;
+        }
+
+        header { margin-bottom: 4rem; text-align: center; }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2rem, 6vw, 3rem);
+            letter-spacing: 5px;
+            margin: 0;
+            color: var(--pure-white);
+        }
+
+        .role {
+            font-size: 1rem;
+            color: var(--accent-text);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-top: 1rem;
+            font-weight: 700;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1.4rem;
+            padding: 6px 16px;
+            border: 1px solid var(--line);
+            border-radius: var(--r-pill);
+            background: rgba(255,255,255,.03);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .status-dot {
+            width: 9px; height: 9px;
+            border-radius: 50%;
+            background: #3ddc84;
+            box-shadow: 0 0 8px #3ddc84;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+        @media (prefers-reduced-motion: reduce) { .status-dot { animation: none; } }
+
+        /* Hero stays centered */
+        .summary {
+            color: var(--text-dim);
+            max-width: 700px;
+            margin: 2.5rem auto;
+        }
+
+        /* ---------- Waveform divider (the audio motif) ---------- */
+        .wave {
+            height: 14px;
+            margin: 5rem 0 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='162' height='14' viewBox='0 0 162 14'%3E%3Cg fill='%233fd1c4'%3E%3Crect x='2' y='4' width='6' height='6' rx='1' opacity='0.25'/%3E%3Crect x='12' y='4' width='6' height='6' rx='1' opacity='0.5'/%3E%3Crect x='22' y='4' width='6' height='6' rx='1' opacity='0.9'/%3E%3Crect x='32' y='4' width='6' height='6' rx='1' opacity='0.4'/%3E%3Crect x='42' y='4' width='6' height='6' rx='1' opacity='1'/%3E%3Crect x='52' y='4' width='6' height='6' rx='1' opacity='0.6'/%3E%3Crect x='62' y='4' width='6' height='6' rx='1' opacity='0.3'/%3E%3Crect x='72' y='4' width='6' height='6' rx='1' opacity='0.8'/%3E%3Crect x='82' y='4' width='6' height='6' rx='1' opacity='0.5'/%3E%3Crect x='92' y='4' width='6' height='6' rx='1' opacity='1'/%3E%3Crect x='102' y='4' width='6' height='6' rx='1' opacity='0.7'/%3E%3Crect x='112' y='4' width='6' height='6' rx='1' opacity='0.35'/%3E%3Crect x='122' y='4' width='6' height='6' rx='1' opacity='0.85'/%3E%3Crect x='132' y='4' width='6' height='6' rx='1' opacity='0.45'/%3E%3Crect x='142' y='4' width='6' height='6' rx='1' opacity='0.95'/%3E%3Crect x='152' y='4' width='6' height='6' rx='1' opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-position: left center;
+            opacity: .55;
+            -webkit-mask-image: linear-gradient(90deg, #000 20%, transparent);
+                    mask-image: linear-gradient(90deg, #000 20%, transparent);
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--r-card);
+            background: #000;
+            border: 1px solid var(--line);
+            box-shadow: 0 0 40px rgba(14,107,107,.18);
+            margin-bottom: 4rem;
+        }
+
+        .video-container iframe,
+        .card-video iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: 0;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border-radius: var(--r-pill);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: .3s;
+            border: 2px solid transparent;
+        }
+        .btn-sm { font-size: 0.7rem; padding: 10px 20px; }
+        .btn-primary { background: var(--accent-red); color: #fff; }
+        .btn-primary:hover { filter: brightness(1.25); transform: translateY(-2px); }
+        .btn-secondary { border-color: #333; color: #fff; }
+        .btn-secondary:hover { border-color: var(--accent-text); color: var(--accent-text); }
+        .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+        /* ---------- About ---------- */
+        .about { max-width: 68ch; margin: 0 0 1.2rem; color: var(--text-main); font-size: 1.05rem; }
+
+        /* ---------- Section titles ---------- */
+        .section-title {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(1rem, 2.6vw, 1.3rem);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--pure-white);
+            margin: 1.5rem 0 3rem;
+            padding-bottom: 1rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: "";
+            position: absolute;
+            left: 0; bottom: 0;
+            width: 48px; height: 3px;
+            background: var(--accent-red);
+            border-radius: 2px;
+        }
+
+        /* ---------- Cards ---------- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card, .small-card {
+            background: var(--card-dark);
+            border: 1px solid var(--line);
+            border-radius: var(--r-card);
+            transition: border-color .3s, box-shadow .3s, transform .3s;
+        }
+        .skill-card:hover, .small-card:hover {
+            border-color: rgba(63,209,196,.6);
+            box-shadow: 0 0 30px rgba(14,107,107,.25);
+        }
+
+        .skill-card { padding: 30px 20px; }
+        .skill-card:hover { transform: translateY(-4px); }
+        .skill-icon { font-size: 2rem; color: var(--accent-text); margin-bottom: 15px; display: block; }
+        .skill-card h3 { font-size: 0.7rem; color: #8a8f98; margin: 0 0 5px; text-transform: uppercase; }
+        .skill-card p { font-size: 0.95rem; margin: 0; font-weight: 600; color: #fff; }
+
+        /* Featured project: now dark, stands out by size, border and glow */
+        .featured-card {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(160deg, #0f1a1a 0%, var(--card-dark) 55%);
+            border: 1px solid rgba(63,209,196,.45);
+            border-top: 4px solid var(--accent-red);
+            border-radius: var(--r-card);
+            padding: 45px;
+            text-align: left;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 0 60px rgba(14,107,107,.22);
+        }
+        .featured-card h3 { color: var(--pure-white); font-size: 2rem; margin: 0 0 .5rem; }
+        .featured-card p { color: var(--text-main); }
+        .featured-card ul { padding-left: 20px; margin: 20px 0; }
+        .featured-card li { margin-bottom: 10px; font-size: 0.95rem; color: var(--text-dim); }
+        .featured-card li b { color: var(--text-main); }
+
+        .badge {
+            position: absolute;
+            top: 20px; right: 20px;
+            background: var(--accent-red);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: var(--r-pill);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .gameplay-img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: var(--r-small);
+            border: 1px solid rgba(63,209,196,.5);
+        }
+
+        .visual .gameplay-img + .gameplay-img { margin-top: 12px; }
+
+        .project-grid.single { grid-template-columns: 1fr; }
+        .shot-single { max-width: 640px; }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .small-card {
+            padding: 35px;
+            border-left: 4px solid var(--accent-red);
+            display: flex;
+            flex-direction: column;
+        }
+        .small-card h4 { margin: 0 0 8px; font-size: 1.2rem; color: var(--pure-white); }
+        .small-card .tag { font-size: 0.85rem; color: var(--accent-text); font-weight: 600; margin: 0 0 12px; }
+        .small-card ul { padding-left: 18px; margin: 0 0 20px; color: var(--text-dim); font-size: 0.85rem; }
+        .small-card li { margin-bottom: 8px; }
+        .small-card .btn { margin-top: auto; align-self: flex-start; }
+
+        .card-video {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: var(--r-small);
+            background: #000;
+            margin-bottom: 1.2rem;
+            border: 1px solid var(--line);
+        }
+
+        .meta { font-size: 0.75rem; color: var(--text-dim); margin: 0 0 1rem; }
+        .shot { display: block; width: 100%; height: auto; border-radius: var(--r-small); border: 1px solid var(--line); transition: border-color .3s; }
+        a:hover > .shot { border-color: rgba(63,209,196,.6); }
+        .small-card > a { display: block; margin-bottom: 10px; }
+        .shot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.2rem; }
+        .shot-grid a { display: block; }
+        code.inline { background: #000; padding: 1px 6px; border-radius: 4px; color: var(--accent-text); font-size: 0.8rem; white-space: normal; }
+
+        /* Click-to-load YouTube videos */
+        .yt { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer;
+              background-color: #000; background-size: cover; background-position: center; }
+        .yt::after { content: ""; position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px;
+              border-radius: 50%; background: rgba(14,107,107,.92); transition: filter .25s, transform .25s; }
+        .yt::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: 1; transform: translate(-35%, -50%);
+              border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; }
+        .yt:hover::after { filter: brightness(1.25); transform: scale(1.06); }
+        .yt:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -4px; }
+
+        /* ---------- Technical breakdowns ---------- */
+        .case { margin-bottom: 20px; text-align: left; }
+        .case-meta { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-text); font-weight: 700; margin: 0 0 6px; }
+        .case h3 { margin: 0 0 18px; font-size: 1.25rem; color: var(--pure-white); }
+        .case dl { display: grid; grid-template-columns: 100px 1fr; gap: 12px 24px; margin: 0 0 20px; }
+        .case dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-dim); font-weight: 700; padding-top: 3px; }
+        .case dd { margin: 0; font-size: 0.92rem; color: var(--text-main); }
+        .case-fig { max-width: 584px; }
+        .case details { margin-top: 4px; }
+        .case summary { cursor: pointer; color: var(--accent-text); font-weight: 600; font-size: 0.85rem; padding: 6px 0; }
+        .case details[open] summary { margin-bottom: 8px; }
+        .case .code-container { margin: 1rem 0 0; }
+        @media (max-width: 600px) { .case dl { grid-template-columns: 1fr; gap: 4px; } .case dd { margin-bottom: 10px; } }
+
+        /* ---------- Code ---------- */
+        .code-container { text-align: left; margin: 2.5rem 0; }
+
+        .code-header {
+            background: #000;
+            padding: 12px 20px;
+            border-radius: var(--r-small) var(--r-small) 0 0;
+            color: var(--accent-text);
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 0.8rem;
+            border: 1px solid var(--line);
+            border-bottom: none;
+        }
+        .code-body {
+            background: #000;
+            padding: 25px;
+            border-radius: 0 0 var(--r-small) var(--r-small);
+            border: 1px solid var(--line);
+            overflow-x: auto;
+        }
+        code { color: #cfcfcf; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.85rem; white-space: pre; }
+        .c-kw { color: #6ee7d8; }  /* keywords: light crimson */
+        .c-ty { color: #d6b98c; }  /* types: warm sand */
+        .c-cm { color: #6b7280; }  /* comments: muted gray */
+
+        footer { padding: 6rem 0 2rem; text-align: left; color: var(--text-dim); font-size: 0.8rem; }
+        footer .copy { opacity: .6; margin: 0; }
+        .contact-line { margin: 0 0 1rem; font-size: 0.95rem; }
+        .contact-line a { color: var(--accent-text); text-decoration: none; font-weight: 600; }
+        .contact-line a:hover { text-decoration: underline; }
+        .contact-line span { margin: 0 8px; opacity: .5; }
+
+        /* ---------- Motion & navigation ---------- */
+        .section-title, .case, footer { scroll-margin-top: 70px; }
+
+        .nav {
+            position: sticky; top: 0; z-index: 50;
+            display: flex; gap: 4px;
+            padding: 10px 12px;
+            overflow-x: auto; white-space: nowrap;
+            background: rgba(10,10,10,.88);
+            -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+            scrollbar-width: none;
+        }
+        .nav::-webkit-scrollbar { display: none; }
+        .nav a:first-child { margin-left: auto; }
+        .nav a:last-child { margin-right: auto; }
+        .nav a {
+            color: var(--text-dim); text-decoration: none;
+            font-size: 0.72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+            padding: 6px 14px; border-radius: var(--r-pill);
+            transition: color .25s, background .25s;
+        }
+        .nav a:hover { color: #fff; }
+        .nav a.active { color: #fff; background: rgba(14,107,107,.5); }
+
+        /* Hero entrance */
+        @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        .intro { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n, 0) * 120ms + 150ms); }
+
+        /* Equalizer under the name */
+        .eq { display: flex; justify-content: center; align-items: flex-end; gap: 4px; height: 34px; margin: 1.4rem auto 0; }
+        .eq span {
+            width: 3px; height: 100%; border-radius: 2px;
+            background: var(--accent-text); opacity: .85;
+            transform-origin: bottom; transform: scaleY(var(--h, .5));
+            animation: eq 1.1s ease-in-out infinite alternate;
+        }
+        @keyframes eq { from { transform: scaleY(.12); } to { transform: scaleY(var(--h, .5)); } }
+
+        /* Scroll reveal (classes are added by the script, so nothing hides without JS) */
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .intro, .eq span { animation: none; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+
+        @media (max-width: 850px) {
+            .featured-card { grid-template-columns: 1fr; padding: 70px 28px 32px; }
+            .project-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ---------- Unity page: variations on the shared design ---------- */
+        .term { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.85rem; color: var(--accent-text); text-align: center; margin: 1.4rem auto 0; letter-spacing: 1px; }
+        .cursor { display: inline-block; width: 8px; height: 1em; margin-left: 6px; background: var(--accent-text); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+        /* Numbered section titles */
+        #wrapper { counter-reset: sec; }
+        .section-title { counter-increment: sec; }
+        .section-title::before {
+            content: counter(sec, decimal-leading-zero) " /";
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: .8em; letter-spacing: 1px;
+            color: var(--accent-text);
+            margin-right: 14px;
+        }
+            .nav { border-bottom: 2px solid var(--accent-red); }
+        header { padding-top: 30px; }
+    </style>
+</head>
+<body>
+
+    <nav class="nav" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#games">Games</a>
+        <a href="#breakdowns">Code</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div id="wrapper">
+        <header>
+            <h1 class="intro" style="--n:0">MATIAS FISCHER</h1>
+            <div class="term intro" style="--n:1" aria-hidden="true">&gt; events · pooling · zero GC<span class="cursor"></span></div>
+            <div class="role intro" style="--n:2">Unity Developer (C#)</div>
+            <div class="status intro" style="--n:3"><span class="status-dot" aria-hidden="true"></span>Open to Work · Remote · Buenos Aires (GMT-3)</div>
+            <p class="summary intro" style="--n:4">
+                Bachelor’s Degree in Video Game Development. I write C# for Unity with a focus on gameplay systems, event-driven design and performance: pooling, allocation-free code and bounded resources. Shipped prototypes and vertical slices in teams of 5 to 6.
+            </p>
+        </header>
+
+        <div class="button-group">
+            <a href="#games" class="btn btn-primary">See my games</a>
+            <a href="Matias_Fischer_Technical_SoundDesigner_CV.pdf" class="btn btn-secondary" download>Download CV</a>
+            <a href="https://github.com/mfosh" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/matias-fischer-87416620a" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://mfosh.itch.io/" class="btn btn-secondary" target="_blank" rel="noopener">Itch.io</a>
+        </div>
+
+        <div class="wave" aria-hidden="true"></div>
+        <h2 class="section-title" id="about">About Me</h2>
+        <p class="about">
+            I’m a Unity programmer based in Buenos Aires. I’ve worked on rhythm, roguelike and arcade projects with multidisciplinary teams, handling gameplay code and the systems that connect it to audio, UI and VFX.
+        </p>
+        <p class="about">
+            My background in audio gives me an edge on timing-critical code, callbacks and systems that have to react to the player without costing performance. I’m currently looking for junior Unity developer roles.
+        </p>
+
+        <div class="wave" aria-hidden="true"></div>
+        <h2 class="section-title" id="stack">Technical Stack</h2>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <i class="fas fa-code skill-icon"></i>
+                <h3>Programming</h3>
+                <p>C# & C++</p>
+            </div>
+            <div class="skill-card">
+                <i class="fab fa-unity skill-icon"></i>
+                <h3>Game Engines</h3>
+                <p>Unity & Unreal 5</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-gauge-high skill-icon"></i>
+                <h3>Optimization</h3>
+                <p>Pooling, NonAlloc & Update Managers</p>
+            </div>
+            <div class="skill-card">
+                <i class="fas fa-sliders skill-icon"></i>
+                <h3>Audio Middleware</h3>
+                <p>FMOD Studio & Wwise</p>
+            </div>
+        </div>
+
+        <div class="wave" aria-hidden="true"></div>
+        <h2 class="section-title" id="games">Games I’ve Programmed</h2>
+
+        <div class="featured-card">
+            <span class="badge">In Development</span>
+
+            <div class="content">
+                <h3>Dancing Forward</h3>
+                <p><b>Audio Programmer · Sound Designer · Composer.</b> A 2D rhythm-platformer built in Unity (team of 5) where gameplay logic drives the audio engine. I handled the full audio implementation and contributed bugfixes in animation, UI and other gameplay systems.</p>
+                <ul>
+                    <li><b>Beat-Driven Logic:</b> <code class="inline">TIMELINE_BEAT</code> and <code class="inline">TIMELINE_MARKER</code> callbacks drive VFX, UI and the countdown instead of <code class="inline">Update()</code>.</li>
+                    <li><b>Tempo Scaling:</b> music speeds up with the player’s combo streak without pitch shift, and a C# parser keeps the level timer correct across tempos.</li>
+                    <li><b>Teamwork:</b> bugfixes in animation and UI code inside a shared codebase with the other programmers.</li>
+                </ul>
+                <a href="https://micalarumbe.itch.io/dancing-forward" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Play on Itch.io</a>
+            </div>
+
+            <div class="visual">
+                <div class="card-video">
+                    <button type="button" class="yt" data-id="gW2vHNRxskw" data-title="Dancing Forward gameplay" style="background-image:url('https://i.ytimg.com/vi/gW2vHNRxskw/hqdefault.jpg')" aria-label="Play video: Dancing Forward gameplay"></button>
+                </div>
+                <img src="dancing-forward-fmod-timeline.png" alt="FMOD timeline with tempo markers and Magnet Regions for Dancing Forward" class="gameplay-img" loading="lazy">
+            </div>
+        </div>
+
+        <div class="project-grid">
+            <div class="small-card">
+                <h4>Inkblot</h4>
+                <p class="meta">Unreal Engine · 3D cartoon roguelite · Team of 6 · Windows prototype</p>
+                <a href="https://micalarumbe.itch.io/inkblot" target="_blank" rel="noopener"><img class="shot" src="https://img.itch.zone/aW1nLzE4NzQyMTMzLnBuZw==/original/Ll43n%2B.png" alt="Inkblot cover art" loading="lazy"></a>
+                <p class="tag">One of two programmers</p>
+                <ul>
+                    <li><b>Enemy AI:</b> Behaviour Trees and Blackboards, so each enemy’s decisions are data-driven and easy to extend.</li>
+                    <li><b>Abilities &amp; upgrades:</b> the system that makes the game a roguelite, with abilities and upgrades the player picks up and combines run after run.</li>
+                    <li><b>UI logic:</b> the code behind the interface and its connection to gameplay state.</li>
+                    <li>Built in Unreal; the patterns carry over directly to Unity.</li>
+                </ul>
+                <a href="https://micalarumbe.itch.io/inkblot" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Download on Itch.io</a>
+            </div>
+
+            <div class="small-card">
+                <h4>Optimized Arkanoid</h4>
+                <p class="meta">Unity · C# · Arcade · University project · Released</p>
+                <a href="https://mfosh.itch.io/optimized-arkanoid" target="_blank" rel="noopener"><img class="shot" src="https://img.itch.zone/aW1hZ2UvMzA1NzUxNy8xODI4NTIzMi5wbmc=/original/hEH3Fu.png" alt="Optimized Arkanoid screenshot" loading="lazy"></a>
+                <p class="tag">Built around performance from day one</p>
+                <ul>
+                    <li><b>Custom update manager:</b> one central loop for all game objects instead of many individual <code class="inline">Update()</code> calls.</li>
+                    <li><b>Custom physics:</b> our own collision system using <code class="inline">NonAlloc</code> queries, so checks produce no garbage.</li>
+                    <li><b>Object pooling:</b> reused objects instead of instantiating and destroying at runtime.</li>
+                    <li>Designed around these techniques from the first line of code, not optimized after the fact.</li>
+                </ul>
+                <a href="https://mfosh.itch.io/optimized-arkanoid" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Download on Itch.io</a>
+            </div>
+        </div>
+
+        <div class="wave" aria-hidden="true"></div>
+        <h2 class="section-title" id="breakdowns">Code Breakdowns</h2>
+
+        <div class="case">
+            <p class="case-meta">Dancing Forward · Unity + FMOD</p>
+            <h3>Gameplay locked to the beat</h3>
+            <dl>
+                <dt>Problem</dt>
+                <dd>Gameplay, UI animations and the countdown had to stay in sync with the music at any BPM, and frame-based timing in <code class="inline">Update()</code> is not tied to the audio.</dd>
+                <dt>Approach</dt>
+                <dd>FMOD <code class="inline">TIMELINE_BEAT</code> and <code class="inline">TIMELINE_MARKER</code> callbacks fill a <code class="inline">TimelineInfo</code> object. Scripts that need to be in sync subscribe to Unity Events raised from those callbacks, and the <code class="inline">Countdown</code> parameter is updated on every beat.</dd>
+                <dt>Result</dt>
+                <dd>The count-off, VFX and rhythm logic follow the music regardless of each level’s BPM.</dd>
+            </dl>
+            <details>
+                <summary>View code</summary>
+                <div class="code-container">
+                    <div class="code-header">Beat Sync: FMOD Timeline Callbacks</div>
+                    <div class="code-body"><code>private static FMOD.RESULT BeatEventCallback(FMOD.Studio.EVENT_CALLBACK_TYPE type,
+    IntPtr instancePtr, IntPtr parameterPtr)
+{
+    var instance = new FMOD.Studio.EventInstance(instancePtr);
+    instance.getUserData(out IntPtr userDataPtr);
+    if (userDataPtr == IntPtr.Zero) return FMOD.RESULT.OK;
+
+    var info = GCHandle.FromIntPtr(userDataPtr).Target as TimelineInfo;
+    if (info == null) return FMOD.RESULT.OK;
+
+    switch (type)
+    {
+        case FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_BEAT:
+            var b = (FMOD.Studio.TIMELINE_BEAT_PROPERTIES)Marshal.PtrToStructure(
+                parameterPtr, typeof(FMOD.Studio.TIMELINE_BEAT_PROPERTIES));
+            info.BeatInBar = b.beat;
+            info.BeatCounter++;
+            info.BeatDurationMs = b.tempo &gt; 0 ? 60000f / b.tempo : 0f;
+            break;
+
+        case FMOD.Studio.EVENT_CALLBACK_TYPE.TIMELINE_MARKER:
+            var m = (FMOD.Studio.TIMELINE_MARKER_PROPERTIES)Marshal.PtrToStructure(
+                parameterPtr, typeof(FMOD.Studio.TIMELINE_MARKER_PROPERTIES));
+            info.LastMarker = m.name;
+            break;
+    }
+    return FMOD.RESULT.OK;
+}</code></div>
+                </div>
+            </details>
+        </div>
+
+        <div class="case">
+            <p class="case-meta">Clockwork Siege · Unity</p>
+            <h3>Bounded voices with a pooled AudioManager</h3>
+            <dl>
+                <dt>Problem</dt>
+                <dd>Waves of enemies in a mobile tower defense can fire many sounds at once, and the number of simultaneous voices needs a limit.</dd>
+                <dt>Approach</dt>
+                <dd>A custom <code class="inline">AudioManager</code> creates a fixed pool of AudioSources at startup and plays sounds by name through a dictionary. When every voice is busy, the oldest assigned one is stopped and reused.</dd>
+                <dt>Limitation</dt>
+                <dd>Moving a source to the back of the queue rebuilds it on every call, which allocates. A linked list would avoid that. Not yet measured with the Profiler.</dd>
+            </dl>
+            <details>
+                <summary>View code</summary>
+                <div class="code-container">
+                    <div class="code-header">Pool creation and voice stealing</div>
+                    <div class="code-body"><code>// Create the sources once at Awake, so none are added during gameplay
+private void CreateAudioSourcePool() {
+    sourcePool = new Queue&lt;AudioSource&gt;();
+    for (int i = 0; i &lt; poolSize; i++) {
+        AudioSource src = gameObject.AddComponent&lt;AudioSource&gt;();
+        src.playOnAwake = false;
+        sourcePool.Enqueue(src);
+    }
+}
+
+// Reuse a free voice; if the pool is exhausted, steal the oldest one
+private AudioSource GetSourceFromPool() {
+    foreach (var source in sourcePool)
+        if (!source.isPlaying) return ExtractAndRequeue(source);
+
+    AudioSource busy = sourcePool.Dequeue();
+    busy.Stop();
+    sourcePool.Enqueue(busy);
+    return busy;
+}</code></div>
+                </div>
+            </details>
+        </div>
+
+        <footer id="contact">
+            <h2 class="section-title">Contact</h2>
+            <p class="contact-line">
+                <a href="mailto:fischermatias16@gmail.com">fischermatias16@gmail.com</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://www.linkedin.com/in/matias-fischer-87416620a" target="_blank" rel="noopener">LinkedIn</a>
+                <span aria-hidden="true">·</span>
+                <a href="https://mfosh.itch.io/" target="_blank" rel="noopener">Itch.io</a>
+                <span aria-hidden="true">·</span>
+                <a href="index.html">Audio portfolio</a>
+            </p>
+            <p class="copy">&copy; 2026 Matias Fischer • Buenos Aires, Argentina</p>
+        </footer>
+    </div>
+
+    <script>
+    (function () {
+        // Equalizer bars
+        var eq = document.querySelector('.eq');
+        if (eq) {
+            for (var i = 0; i < 28; i++) {
+                var b = document.createElement('span');
+                b.style.setProperty('--h', (0.25 + Math.random() * 0.75).toFixed(2));
+                b.style.animationDuration = (0.7 + Math.random() * 0.9).toFixed(2) + 's';
+                b.style.animationDelay = (-Math.random() * 1.5).toFixed(2) + 's';
+                eq.appendChild(b);
+            }
+        }
+
+        // Scroll reveal
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && 'IntersectionObserver' in window) {
+            var targets = document.querySelectorAll('.section-title, .about, .skill-card, .featured-card, .small-card, .video-container');
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (!e.isIntersecting) return;
+                    var el = e.target;
+                    el.classList.add('visible');
+                    io.unobserve(el);
+                    // Drop the helper classes afterwards so hover effects work normally
+                    setTimeout(function () {
+                        el.classList.remove('reveal', 'visible');
+                        el.style.transitionDelay = '';
+                    }, 1200);
+                });
+            }, { threshold: 0.12 });
+            targets.forEach(function (el) {
+                var group = el.parentElement;
+                var siblings = group ? group.querySelectorAll(':scope > .skill-card') : [];
+                var idx = Array.prototype.indexOf.call(siblings, el);
+                if (idx > 0) el.style.transitionDelay = (idx * 80) + 'ms';
+                el.classList.add('reveal');
+                io.observe(el);
+            });
+        }
+
+        // Active section in the nav
+        var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+        var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+        var ticking = false;
+        function update() {
+            var mark = window.innerHeight * 0.35, current = -1;
+            sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= mark) current = i; });
+            if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = sections.length - 1;
+            links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+            ticking = false;
+        }
+        window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        update();
+    })();
+    </script>
+
+    <script>
+    document.querySelectorAll('.yt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var f = document.createElement('iframe');
+            f.src = 'https://www.youtube.com/embed/' + btn.dataset.id + '?autoplay=1&rel=0';
+            f.title = btn.dataset.title;
+            f.allow = 'autoplay; encrypted-media; picture-in-picture';
+            f.allowFullscreen = true;
+            btn.replaceWith(f);
+        });
+    });
+    </script>
+</body>
+</html>
