@@ -47,9 +47,8 @@
 
         .hero-banner {
             width: 100%;
-            aspect-ratio: 16 / 4;
-            min-height: 150px;
-            background: #000 url('banner.png') center / cover no-repeat;
+            height: clamp(130px, 11vw, 200px);
+            background: #000 url('banner.png') center 25% / cover no-repeat;
             border-bottom: 3px solid var(--accent-red);
         }
 
@@ -57,11 +56,11 @@
             width: 90%;
             max-width: 950px;
             margin: 0 auto;
-            padding: 60px 0;
+            padding: 24px 0 60px;
             text-align: left;
         }
 
-        header { margin-bottom: 4rem; text-align: center; }
+        header { margin-bottom: 1.5rem; text-align: center; }
 
         h1 {
             font-family: 'Syncopate', sans-serif;
@@ -76,7 +75,7 @@
             color: var(--accent-text);
             text-transform: uppercase;
             letter-spacing: 4px;
-            margin-top: 1rem;
+            margin-top: 0.7rem;
             font-weight: 700;
         }
 
@@ -84,7 +83,7 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            margin-top: 1.4rem;
+            margin-top: 1rem;
             padding: 6px 16px;
             border: 1px solid var(--line);
             border-radius: var(--r-pill);
@@ -107,7 +106,8 @@
         .summary {
             color: var(--text-dim);
             max-width: 700px;
-            margin: 2.5rem auto;
+            margin: 0 auto 2.5rem;
+            text-align: center;
         }
 
         /* ---------- Waveform divider (the audio motif) ---------- */
@@ -124,14 +124,14 @@
 
         .video-container {
             position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
+            aspect-ratio: 16 / 9;
             overflow: hidden;
             border-radius: var(--r-card);
             background: #000;
             border: 1px solid var(--line);
             box-shadow: 0 0 40px rgba(139,0,0,.18);
-            margin-bottom: 4rem;
+            max-width: 860px;
+            margin: 0 auto 2rem;
         }
 
         .video-container iframe,
@@ -385,7 +385,7 @@
         .intro { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--n, 0) * 120ms + 150ms); }
 
         /* Equalizer under the name */
-        .eq { display: flex; justify-content: center; align-items: flex-end; gap: 4px; height: 34px; margin: 1.4rem auto 0; }
+        .eq { display: flex; justify-content: center; align-items: flex-end; gap: 4px; height: 34px; margin: 1rem auto 0; }
         .eq span {
             width: 3px; height: 100%; border-radius: 2px;
             background: var(--accent-text); opacity: .85;
@@ -429,14 +429,15 @@
             <div class="eq intro" style="--n:1" aria-hidden="true"></div>
             <div class="role intro" style="--n:2">Technical Sound Designer</div>
             <div class="status intro" style="--n:3"><span class="status-dot" aria-hidden="true"></span>Open to Work · Remote · Buenos Aires (GMT-3)</div>
-            <p class="summary intro" style="--n:4">
-                Bachelor's Degree in Video Game Development specializing in adaptive audio architecture, middleware integration (FMOD/Wwise), and lean audio code for interactive media.
-            </p>
         </header>
 
         <div class="video-container">
             <button type="button" class="yt" data-id="Bqu4j51KGEY" data-title="Matias Fischer technical sound design reel" style="background-image:url('https://i.ytimg.com/vi/Bqu4j51KGEY/hqdefault.jpg')" aria-label="Play video: Matias Fischer technical sound design reel"></button>
         </div>
+
+        <p class="summary intro" style="--n:4">
+            Bachelor's Degree in Video Game Development specializing in adaptive audio architecture, middleware integration (FMOD/Wwise), and lean audio code for interactive media.
+        </p>
 
         <div class="button-group">
             <a href="https://www.linkedin.com/in/matias-fischer-87416620a" class="btn btn-primary" target="_blank" rel="noopener">LinkedIn</a>
