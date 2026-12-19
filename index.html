@@ -130,7 +130,8 @@
             background: #000;
             border: 1px solid var(--line);
             box-shadow: 0 0 40px rgba(139,0,0,.18);
-            max-width: 860px;
+            /* shrinks on short screens so the whole reel fits on the first screen */
+            width: min(860px, 100%, max(480px, calc((100vh - 250px) * 16 / 9)));
             margin: 0 auto 2rem;
         }
 
@@ -404,6 +405,12 @@
             .reveal { opacity: 1; transform: none; transition: none; }
         }
 
+        /* Short desktop screens: shorter banner so the whole reel fits on the first screen */
+        @media (max-height: 700px) and (min-width: 601px) {
+            .hero-banner { height: clamp(100px, 18vh, 160px); }
+            #wrapper { padding-top: 16px; }
+        }
+
         @media (max-width: 850px) {
             .featured-card { grid-template-columns: 1fr; padding: 70px 28px 32px; }
             .project-grid { grid-template-columns: 1fr; }
@@ -424,16 +431,17 @@
     <div class="hero-banner"></div>
 
     <div id="wrapper">
+
+        <div class="video-container">
+            <button type="button" class="yt" data-id="a4d2xj7pZlw" data-title="Matias Fischer technical sound design reel" style="background-image:url('https://i.ytimg.com/vi/a4d2xj7pZlw/hqdefault.jpg')" aria-label="Play video: Matias Fischer technical sound design reel"></button>
+        </div>
+
         <header>
             <h1 class="intro" style="--n:0">MATIAS FISCHER</h1>
             <div class="eq intro" style="--n:1" aria-hidden="true"></div>
             <div class="role intro" style="--n:2">Technical Sound Designer</div>
             <div class="status intro" style="--n:3"><span class="status-dot" aria-hidden="true"></span>Open to Work · Remote · Buenos Aires (GMT-3)</div>
         </header>
-
-        <div class="video-container">
-            <button type="button" class="yt" data-id="Bqu4j51KGEY" data-title="Matias Fischer technical sound design reel" style="background-image:url('https://i.ytimg.com/vi/Bqu4j51KGEY/hqdefault.jpg')" aria-label="Play video: Matias Fischer technical sound design reel"></button>
-        </div>
 
         <p class="summary intro" style="--n:4">
             Bachelor's Degree in Video Game Development specializing in adaptive audio architecture, middleware integration (FMOD/Wwise), and lean audio code for interactive media.
@@ -442,7 +450,6 @@
         <div class="button-group">
             <a href="https://www.linkedin.com/in/matias-fischer-87416620a" class="btn btn-primary" target="_blank" rel="noopener">LinkedIn</a>
             <a href="Matias_Fischer_Technical_SoundDesigner_CV.pdf" class="btn btn-secondary" download>Download CV</a>
-            <a href="Matias_Fischer_Dancing_Forward_Technical_Documentation.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Tech Docs (PDF)</a>
             <a href="https://mfosh.itch.io/" class="btn btn-secondary" target="_blank" rel="noopener">Itch.io</a>
             <a href="mailto:fischermatias16@gmail.com" class="btn btn-secondary">Email</a>
         </div>
@@ -450,10 +457,10 @@
  <div class="wave" aria-hidden="true"></div>
         <h2 class="section-title" id="about">About Me</h2>
         <p class="about">
-            I'm a technical sound designer based in Buenos Aires. I focus on building adaptive audio systems in FMOD and Wwise, designing sound effects, and writing the C# code required to connect them smoothly to gameplay.
+            I grew up in a very musical home, studied music production, and then moved into game development. A talk on game audio and Wwise implementation made me realize where my two interests meet.
         </p>
         <p class="about">
-            I like making audio that responds naturally to the player without eating up system performance. I'm currently looking for junior technical audio roles and open for collaborations.
+            Today I compose, design sounds and write the C# that makes them react to gameplay. In <em>Dancing Forward</em>, a game made by a team of five, I was the only audio developer, handling music, FMOD implementation and beat-sync code. I'm looking for a junior technical audio role, and outside work I play in a band with my dad.
         </p>
 
         <div class="wave" aria-hidden="true"></div>
@@ -489,7 +496,7 @@
 
             <div class="content">
                 <h3>Dancing Forward</h3>
-                <p><b>Sole Audio Developer</b> · Sound Design, Composition &amp; FMOD/Unity Implementation. A 2D rhythm-platformer built in Unity where gameplay logic drives the audio engine via FMOD callbacks.</p>
+                <p><b>Sole Audio Developer</b> · Sound Design, Composition &amp; FMOD/Unity Implementation. A 2D rhythm-platformer built in Unity by a team of five, where gameplay logic drives the audio engine via FMOD callbacks.</p>
                 <ul>
                     <li><b>Tempo Scaling Without Pitch Shift:</b> Multiple tempo versions of each track joined by Magnet Regions with Relative Offsets and <code class="inline">ComboStreak</code> conditions, so the beat grid stays intact and transitions never cut.</li>
                     <li><b>Timer Sync Across Tempos:</b> Each tempo section's end timestamp is stored as an FMOD User Property and parsed in C# (<code class="inline">LoadMarkers</code> / <code class="inline">ParseTimeToMs</code>) to keep the level timer correct.</li>
